@@ -1,0 +1,21 @@
+{
+  "name": "bingo-live-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "賓果多人連線抽號遊戲後端（Express + Socket.IO）",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "vitest": "^4.1.12"
+  }
+}

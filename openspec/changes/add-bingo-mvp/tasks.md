@@ -2,9 +2,9 @@
 
 ## 1. 後端專案骨架與相依
 
-- [ ] 1.1 建立 `server/` 與 `server/package.json`（type: module），加入 `express`、`socket.io`、開發相依 `vitest`，並驗證 `cd server && npm install` 成功
-- [ ] 1.2 建立 `server/src/config.js` 常數（POOL_MAX=36、CARD_CELLS=9、GRID=3、MAIN_LINES_TO_WIN=3、SUDDEN_DEATH_LINES_TO_WIN=1），並驗證可被 import 無誤
-- [ ] 1.3 建立 `server/src/utils/shuffle.js`（Fisher-Yates），並以單元測試驗證長度不變、元素不增減
+- [x] 1.1 建立 `server/` 與 `server/package.json`（type: module），加入 `express`、`socket.io`、開發相依 `vitest`，並驗證 `cd server && npm install` 成功
+- [x] 1.2 建立 `server/src/config.js` 常數（POOL_MAX=36、CARD_CELLS=9、GRID=3、MAIN_LINES_TO_WIN=3、SUDDEN_DEATH_LINES_TO_WIN=1），並驗證可被 import 無誤
+- [x] 1.3 建立 `server/src/utils/shuffle.js`（Fisher-Yates），並以單元測試驗證長度不變、元素不增減
 
 ## 2. 純遊戲邏輯模組（game/）與單元測試
 
