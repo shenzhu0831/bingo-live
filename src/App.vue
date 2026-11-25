@@ -1,7 +1,7 @@
 <script setup>
-import PlayerApp from './components/player/PlayerApp.vue'
+// 路由決定顯示玩家前台（/）或管理員後台（/admin）。
 </script>
 
 <template>
-  <PlayerApp />
+  <RouterView />
 </template>
