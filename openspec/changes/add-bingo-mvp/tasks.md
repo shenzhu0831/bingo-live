@@ -16,9 +16,9 @@
 
 ## 3. 核心聚合層（core/）與整合測試
 
-- [ ] 3.1 實作 `core/GameSession.js`（狀態、activePlayers、addPlayer／submitCard／startDraw／draw／reset、startSuddenDeath），呼叫 game/* 純函式
-- [ ] 3.2 實作 `core/GameManager.js`（建立／取得／重設單一當前場次）
-- [ ] 3.3 整合測試 `gameSession.test.js`：單一贏家、「多人同時 3 線 → 加賽 → 發新卡 → 1 線決勝」、加賽再平手續賽、號碼抽完無人獲勝，全部通過（win-determination）
+- [x] 3.1 實作 `core/GameSession.js`（狀態、activePlayers、addPlayer／submitCard／startDraw／draw／reset、startSuddenDeath），呼叫 game/* 純函式
+- [x] 3.2 實作 `core/GameManager.js`（建立／取得／重設單一當前場次）
+- [x] 3.3 整合測試 `gameSession.test.js`：單一贏家、「多人同時 3 線 → 加賽 → 發新卡 → 1 線決勝」、加賽再平手續賽、號碼抽完無人獲勝，全部通過（win-determination）
 
 ## 4. Socket 傳輸層（socket/）與連線整合測試
 
