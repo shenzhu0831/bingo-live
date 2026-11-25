@@ -3,6 +3,11 @@ dist/
 dist-ssr/
 *.local
 
+# 環境變數（含管理金鑰）：不進版控，僅保留 .env.example
+.env
+.env.*
+!.env.example
+
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
