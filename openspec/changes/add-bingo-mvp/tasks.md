@@ -8,11 +8,11 @@
 
 ## 2. 純遊戲邏輯模組（game/）與單元測試
 
-- [ ] 2.1 實作 `game/pool.js`（createPool／drawOne），單元測試驗證同場不重複、抽完為空（number-draw）
-- [ ] 2.2 實作 `game/card.js`（generateCard／validateCard），單元測試驗證 9 格、1~36、不重複，並涵蓋重複與未填滿的錯誤情境（player-card）
-- [ ] 2.3 實作 `game/lines.js`（8 條線定義、countCompletedLines、getCompletedLines），單元測試驗證 3 橫 3 直 2 斜皆正確辨識（win-determination）
-- [ ] 2.4 實作 `game/evaluate.js`（evaluatePlayers：標記、線數、達標者），單元測試驗證命中標記與達標判定（realtime-marking／win-determination）
-- [ ] 2.5 實作 `game/stateMachine.js`（canTransition），單元測試驗證合法轉移與拒絕非法轉移（game-session）
+- [x] 2.1 實作 `game/pool.js`（createPool／drawOne），單元測試驗證同場不重複、抽完為空（number-draw）
+- [x] 2.2 實作 `game/card.js`（generateCard／validateCard），單元測試驗證 9 格、1~36、不重複，並涵蓋重複與未填滿的錯誤情境（player-card）
+- [x] 2.3 實作 `game/lines.js`（8 條線定義、countCompletedLines、getCompletedLines），單元測試驗證 3 橫 3 直 2 斜皆正確辨識（win-determination）
+- [x] 2.4 實作 `game/evaluate.js`（evaluatePlayers：標記、線數、達標者），單元測試驗證命中標記與達標判定（realtime-marking／win-determination）
+- [x] 2.5 實作 `game/stateMachine.js`（canTransition），單元測試驗證合法轉移與拒絕非法轉移（game-session）
 
 ## 3. 核心聚合層（core/）與整合測試
 
