@@ -22,10 +22,10 @@
 
 ## 4. Socket 傳輸層（socket/）與連線整合測試
 
-- [ ] 4.1 定義 `socket/events.js` 事件名稱常數，並建立 `socket/broadcast.js`（公開狀態廣播全場、私密卡片只送本人）
-- [ ] 4.2 實作 `socket/playerHandlers.js`（player:join／player:submitCard，含驗證與鎖卡拒絕）與 `socket/adminHandlers.js`（admin:openGame／startDraw／draw／reset）
-- [ ] 4.3 建立 `server/src/index.js`（http + Socket.IO、掛載 `/admin` 與 `/play` namespace），並驗證伺服器可啟動、health route 回應 200
-- [ ] 4.4 連線整合測試：以 socket.io-client 模擬 2+ 玩家加入填卡、管理員抽號，驗證即時廣播、自動標記、卡片數字不外洩他人（realtime-marking）
+- [x] 4.1 定義 `socket/events.js` 事件名稱常數，並建立 `socket/broadcast.js`（公開狀態廣播全場、私密卡片只送本人）
+- [x] 4.2 實作 `socket/playerHandlers.js`（player:join／player:submitCard，含驗證與鎖卡拒絕）與 `socket/adminHandlers.js`（admin:openGame／startDraw／draw／reset）
+- [x] 4.3 建立 `server/src/index.js`（http + Socket.IO、掛載 `/admin` 與 `/play` namespace），並驗證伺服器可啟動、health route 回應 200
+- [x] 4.4 連線整合測試：以 socket.io-client 模擬 2+ 玩家加入填卡、管理員抽號，驗證即時廣播、自動標記、卡片數字不外洩他人（realtime-marking）
 
 ## 5. 前端共用與玩家前台（像素紅金尾牙風）
 
