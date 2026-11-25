@@ -29,12 +29,12 @@
 
 ## 5. 前端共用與玩家前台（像素紅金尾牙風）
 
-- [ ] 5.1 移除殘留圈圈叉叉骨架（`src/composables/useTicTacToe.js`、`src/components/GameBoard.vue`、`BoardCell.vue`、`GameStatus.vue`），並驗證 `npm run build` 仍成功
-- [ ] 5.2 加入 `socket.io-client` 與 Press Start 2P／DotGothic16 字型、`design-spec` 色票與像素樣式 token（Tailwind theme／CSS 變數），並驗證字型與配色於頁面套用
-- [ ] 5.3 實作填卡畫面（等待中）：暱稱加入、3×3 輸入 1~36、隨機產生、完成填卡、重複／未填滿錯誤提示；驗證錯誤情境有明確提示且無法送出（player-card）
-- [ ] 5.4 實作遊戲中畫面（進行中）：最新號碼大字、已完成線數、自動標記卡片（鎖定）、開獎紀錄並標示最新；驗證抽號後畫面即時更新（realtime-marking／number-draw）
-- [ ] 5.5 實作加賽畫面與結果畫面：加賽過場與新卡、結果顯示「你贏了／XXX 獲勝／無人獲勝」並以像素動畫標示獲勝線；驗證加賽與結果流程顯示正確（win-determination）
-- [ ] 5.6 套用無障礙與響應式：卡片格可聚焦與 `aria-label`、狀態列 `aria-live`、Enter／Space 操作、手機至桌機無水平捲動；驗證鍵盤可完成填卡且手機版面正常（NFR-4／NFR-5）
+- [x] 5.1 移除殘留圈圈叉叉骨架（`src/composables/useTicTacToe.js`、`src/components/GameBoard.vue`、`BoardCell.vue`、`GameStatus.vue`），並驗證 `npm run build` 仍成功
+- [x] 5.2 加入 `socket.io-client` 與 Press Start 2P／DotGothic16 字型、`design-spec` 色票與像素樣式 token（Tailwind theme／CSS 變數），並驗證字型與配色於頁面套用
+- [x] 5.3 實作填卡畫面（等待中）：暱稱加入、3×3 輸入 1~36、隨機產生、完成填卡、重複／未填滿錯誤提示；驗證錯誤情境有明確提示且無法送出（player-card）
+- [x] 5.4 實作遊戲中畫面（進行中）：最新號碼大字、已完成線數、自動標記卡片（鎖定）、開獎紀錄並標示最新；驗證抽號後畫面即時更新（realtime-marking／number-draw）
+- [x] 5.5 實作加賽畫面與結果畫面：加賽過場與新卡、結果顯示「你贏了／XXX 獲勝／無人獲勝」並以像素動畫標示獲勝線；驗證加賽與結果流程顯示正確（win-determination）
+- [x] 5.6 套用無障礙與響應式：卡片格可聚焦與 `aria-label`、狀態列 `aria-live`、Enter／Space 操作、手機至桌機無水平捲動；驗證鍵盤可完成填卡且手機版面正常（NFR-4／NFR-5）
 
 ## 6. 前端管理員後台（現代白底風）
 

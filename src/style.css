@@ -1,3 +1,108 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :root {
+    --px: 4px;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    /* 像素銳利邊緣：關閉平滑 */
+    image-rendering: pixelated;
+    -webkit-font-smoothing: none;
+    font-smooth: never;
+    margin: 0;
+    background-color: theme('colors.night.900');
+    background-image: url('/src/assets/pixel-sky-mobile.svg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: theme('colors.cream');
+    font-family: theme('fontFamily.cjk');
+  }
+
+  @media (min-width: 768px) {
+    body {
+      background-image: url('/src/assets/pixel-sky-desktop.svg');
+    }
+  }
+}
+
+@layer components {
+  /* 硬邊像素外框 */
+  .pixel-border {
+    border: var(--px) solid theme('colors.ink');
+    border-radius: 0;
+  }
+
+  /* 像素立體塊：多層 offset 硬陰影（非模糊） */
+  .pixel-raise {
+    box-shadow:
+      0 var(--px) 0 0 theme('colors.ink'),
+      var(--px) 0 0 0 theme('colors.ink'),
+      var(--px) var(--px) 0 0 theme('colors.ink');
+  }
+
+  /* 像素按鈕：按下時下移並收合陰影 */
+  .pixel-btn {
+    @apply pixel-border font-pixel uppercase tracking-wide text-ink;
+    @apply bg-gold-400 px-4 py-3 text-xs leading-relaxed;
+    box-shadow: 0 var(--px) 0 0 theme('colors.ink');
+    transition: transform 60ms steps(2), box-shadow 60ms steps(2);
+  }
+
+  .pixel-btn:active:not(:disabled) {
+    transform: translateY(var(--px));
+    box-shadow: 0 0 0 0 theme('colors.ink');
+  }
+
+  .pixel-btn:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+
+  .pixel-btn--primary {
+    @apply bg-brand-500 text-cream;
+  }
+
+  /* 卡片格子 */
+  .pixel-cell {
+    @apply pixel-border flex items-center justify-center bg-cream font-pixel text-ink;
+    aspect-ratio: 1 / 1;
+  }
+
+  .pixel-cell--marked {
+    @apply bg-brand-500 text-cream;
+  }
+
+  .pixel-cell--win {
+    @apply bg-gold-400 text-ink;
+    animation: pixel-pulse 0.6s steps(2) infinite alternate;
+  }
+
+  /* 可聚焦元素的像素 focus 外框（無障礙） */
+  .pixel-focus:focus-visible {
+    outline: var(--px) solid theme('colors.gold.400');
+    outline-offset: var(--px);
+  }
+}
+
+@keyframes pixel-pulse {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixel-cell--win {
+    animation: none;
+  }
+}
