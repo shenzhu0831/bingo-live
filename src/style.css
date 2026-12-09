@@ -34,6 +34,7 @@
   }
 }
 
+/* ===================== 玩家前台：像素紅金風 ===================== */
 @layer components {
   /* 硬邊像素外框 */
   .pixel-border {
@@ -41,54 +42,321 @@
     border-radius: 0;
   }
 
-  /* 像素立體塊：多層 offset 硬陰影（非模糊） */
-  .pixel-raise {
+  /* 半透明深底面板（開獎紀錄、提示等） */
+  .pixel-panel {
+    @apply pixel-border;
+    background: rgba(8, 5, 15, 0.72);
+  }
+
+  /* HUD 標籤 */
+  .pixel-chip {
+    @apply inline-flex items-center gap-2 font-cjk text-[11px] leading-none tracking-wide;
+    padding: 8px 12px;
+    background: theme('colors.ink');
+    color: theme('colors.gold.300');
+    border: var(--px) solid theme('colors.gold.400');
     box-shadow:
+      0 var(--px) 0 0 theme('colors.gold.700'),
+      inset 0 var(--px) 0 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .pixel-chip--red {
+    color: theme('colors.cream');
+    border-color: theme('colors.brand.500');
+    box-shadow:
+      0 var(--px) 0 0 theme('colors.brand.700'),
+      inset 0 var(--px) 0 0 rgba(255, 255, 255, 0.12);
+  }
+
+  /* 金色緞帶小標 */
+  .pixel-ribbon {
+    @apply inline-block font-pixel text-[10px] tracking-[2px];
+    padding: 6px 14px 4px;
+    color: theme('colors.night.900');
+    background: theme('colors.gold.400');
+    box-shadow:
+      -6px 0 0 0 theme('colors.gold.400'),
+      6px 0 0 0 theme('colors.gold.400'),
+      -6px var(--px) 0 0 theme('colors.gold.700'),
+      6px var(--px) 0 0 theme('colors.gold.700'),
+      0 var(--px) 0 0 theme('colors.gold.700');
+  }
+
+  .pixel-ribbon--red {
+    color: theme('colors.cream');
+    background: theme('colors.brand.500');
+    box-shadow:
+      -6px 0 0 0 theme('colors.brand.500'),
+      6px 0 0 0 theme('colors.brand.500'),
+      -6px var(--px) 0 0 theme('colors.brand.700'),
+      6px var(--px) 0 0 theme('colors.brand.700'),
+      0 var(--px) 0 0 theme('colors.brand.700');
+  }
+
+  .pixel-ribbon--silver {
+    background: theme('colors.silver.400');
+    box-shadow:
+      -6px 0 0 0 theme('colors.silver.400'),
+      6px 0 0 0 theme('colors.silver.400'),
+      -6px var(--px) 0 0 theme('colors.silver.700'),
+      6px var(--px) 0 0 theme('colors.silver.700'),
+      0 var(--px) 0 0 theme('colors.silver.700');
+  }
+
+  /* 中文大標：金字＋黑描邊＋紅色下投影 */
+  .pixel-title {
+    @apply m-0 font-cjk font-normal leading-none tracking-[4px] text-gold-400;
+    text-shadow:
+      var(--px) 0 0 theme('colors.ink'),
+      0 var(--px) 0 theme('colors.ink'),
+      var(--px) var(--px) 0 theme('colors.ink'),
+      var(--px) calc(var(--px) * 2) 0 theme('colors.brand.700'),
+      0 calc(var(--px) * 2) 0 theme('colors.brand.700');
+  }
+
+  /* 紅色立體卡框 */
+  .pixel-card {
+    @apply pixel-border relative;
+    background: theme('colors.brand.600');
+    box-shadow:
+      inset 0 var(--px) 0 0 theme('colors.brand.400'),
+      inset var(--px) 0 0 0 theme('colors.brand.400'),
+      inset 0 calc(var(--px) * -1) 0 0 theme('colors.brand.700'),
+      inset calc(var(--px) * -1) 0 0 0 theme('colors.brand.700'),
       0 var(--px) 0 0 theme('colors.ink'),
-      var(--px) 0 0 0 theme('colors.ink'),
-      var(--px) var(--px) 0 0 theme('colors.ink');
+      0 calc(var(--px) * 2) 0 0 #000;
+  }
+
+  /* 卡框四角金色鉚釘 */
+  .pixel-stud {
+    @apply pixel-border absolute h-5 w-5;
+    background: theme('colors.gold.400');
+    box-shadow:
+      inset 0 var(--px) 0 theme('colors.gold.300'),
+      inset 0 -2px 0 theme('colors.gold.700');
+  }
+
+  /* 卡片頂端深色資訊列 */
+  .pixel-bar {
+    @apply flex items-center justify-between;
+    padding: 8px 10px;
+    background: theme('colors.ink');
+    border: var(--px) solid theme('colors.gold.400');
+    box-shadow: inset 0 var(--px) 0 rgba(255, 255, 255, 0.12);
+  }
+
+  /* 3×3 格線：金色細縫當分隔 */
+  .pixel-grid {
+    @apply grid grid-cols-3;
+    gap: 3px;
+    padding: 3px;
+    background: theme('colors.gold.500');
+    border: var(--px) solid theme('colors.gold.500');
   }
 
   /* 像素按鈕：按下時下移並收合陰影 */
   .pixel-btn {
-    @apply pixel-border font-pixel uppercase tracking-wide text-ink;
-    @apply bg-gold-400 px-4 py-3 text-xs leading-relaxed;
-    box-shadow: 0 var(--px) 0 0 theme('colors.ink');
+    @apply pixel-border block w-full cursor-pointer text-center font-cjk text-lg tracking-[3px] text-cream;
+    padding: 12px 8px 10px;
+    background: theme('colors.brand.500');
+    box-shadow:
+      inset 0 var(--px) 0 theme('colors.brand.400'),
+      inset 0 calc(var(--px) * -1) 0 theme('colors.brand.700'),
+      0 var(--px) 0 theme('colors.ink'),
+      0 calc(var(--px) * 2) 0 #000;
     transition: transform 60ms steps(2), box-shadow 60ms steps(2);
   }
 
   .pixel-btn:active:not(:disabled) {
     transform: translateY(var(--px));
-    box-shadow: 0 0 0 0 theme('colors.ink');
+    box-shadow:
+      inset 0 var(--px) 0 theme('colors.brand.400'),
+      inset 0 calc(var(--px) * -1) 0 theme('colors.brand.700');
   }
 
   .pixel-btn:disabled {
     @apply cursor-not-allowed opacity-50;
   }
 
-  .pixel-btn--primary {
-    @apply bg-brand-500 text-cream;
+  .pixel-btn--gold {
+    color: theme('colors.brand.700');
+    background: theme('colors.gold.400');
+    box-shadow:
+      inset 0 var(--px) 0 theme('colors.gold.300'),
+      inset 0 calc(var(--px) * -1) 0 theme('colors.gold.700'),
+      0 var(--px) 0 theme('colors.ink'),
+      0 calc(var(--px) * 2) 0 #000;
+  }
+
+  .pixel-btn--gold:active:not(:disabled) {
+    box-shadow:
+      inset 0 var(--px) 0 theme('colors.gold.300'),
+      inset 0 calc(var(--px) * -1) 0 theme('colors.gold.700');
+  }
+
+  /* 按鈕下方英文小副標 */
+  .pixel-btn-sub {
+    @apply mt-1 block font-pixel text-[8px] tracking-[1.5px] opacity-75;
   }
 
   /* 卡片格子 */
   .pixel-cell {
-    @apply pixel-border flex items-center justify-center bg-cream font-pixel text-ink;
+    @apply relative m-0 box-border flex w-full items-center justify-center rounded-none border-0 text-center font-pixel text-2xl;
     aspect-ratio: 1 / 1;
+    background: theme('colors.night.800');
+    color: theme('colors.gold.300');
+    text-shadow: var(--px) var(--px) 0 theme('colors.ink');
+  }
+
+  .pixel-cell::placeholder {
+    color: theme('colors.silver.500');
+  }
+
+  .pixel-cell--idle {
+    color: theme('colors.silver.400');
+  }
+
+  .pixel-cell--focus,
+  .pixel-cell:focus-visible {
+    outline: none;
+    background: theme('colors.night.700');
+    box-shadow: inset 0 0 0 var(--px) theme('colors.gold.400');
+  }
+
+  .pixel-cell--invalid {
+    color: theme('colors.brand.400');
+    box-shadow: inset 0 0 0 var(--px) theme('colors.brand.500');
   }
 
   .pixel-cell--marked {
-    @apply bg-brand-500 text-cream;
+    color: theme('colors.cream');
+    background: theme('colors.brand.500');
+    box-shadow:
+      inset 0 var(--px) 0 theme('colors.brand.400'),
+      inset 0 calc(var(--px) * -1) 0 theme('colors.brand.700');
+  }
+
+  .pixel-cell--latest {
+    color: theme('colors.cream');
+    background: theme('colors.brand.500');
+    box-shadow: inset 0 0 0 var(--px) theme('colors.gold.400');
+    animation: pixel-pulse 0.6s steps(2) 3 alternate;
   }
 
   .pixel-cell--win {
-    @apply bg-gold-400 text-ink;
+    color: theme('colors.brand.700');
+    text-shadow: none;
+    background: theme('colors.gold.400');
+    box-shadow:
+      inset 0 var(--px) 0 theme('colors.gold.300'),
+      inset 0 calc(var(--px) * -1) 0 theme('colors.gold.700');
     animation: pixel-pulse 0.6s steps(2) infinite alternate;
+  }
+
+  /* 開獎紀錄號碼球 */
+  .pixel-ball {
+    @apply inline-flex h-7 w-[34px] items-center justify-center font-pixel text-[10px] text-cream;
+    background: theme('colors.night.700');
+    border: 3px solid theme('colors.ink');
+  }
+
+  .pixel-ball--latest {
+    color: theme('colors.brand.700');
+    background: theme('colors.gold.400');
+    box-shadow: 0 0 0 3px theme('colors.gold.300');
+  }
+
+  /* 線數進度格 */
+  .pixel-pip {
+    @apply box-border h-3.5 w-3.5;
+    border: 3px solid theme('colors.gold.400');
+    background: theme('colors.ink');
+  }
+
+  .pixel-pip--on {
+    background: theme('colors.gold.400');
+    box-shadow: inset 0 3px 0 theme('colors.gold.300');
+  }
+
+  /* 黑底小鍵帽 */
+  .pixel-key {
+    @apply inline-block bg-ink px-1.5 py-0.5 font-pixel text-[9px] text-gold-400;
   }
 
   /* 可聚焦元素的像素 focus 外框（無障礙） */
   .pixel-focus:focus-visible {
     outline: var(--px) solid theme('colors.gold.400');
     outline-offset: var(--px);
+  }
+}
+
+/* ===================== 管理員後台：現代簡約白底 ===================== */
+@layer components {
+  /* 後台整頁：脫離 body 的像素主題 */
+  .adm-page {
+    @apply fixed inset-0 overflow-auto bg-adm-bg font-adm text-adm-text;
+    image-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .adm-panel {
+    @apply rounded-[14px] border border-adm-border bg-adm-surface shadow-adm;
+  }
+
+  .adm-btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl border-0 bg-adm-brand px-5 py-3 font-bold text-white shadow-sm transition-colors hover:bg-adm-brand-hover disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .adm-btn--ghost {
+    @apply border border-solid border-adm-strong bg-white font-medium text-adm-text hover:bg-adm-bg;
+  }
+
+  .adm-btn--danger {
+    @apply border border-solid border-adm-brand-line bg-white font-medium text-adm-brand-hover hover:bg-adm-brand-soft;
+  }
+
+  .adm-focus:focus-visible {
+    outline: 3px solid rgba(230, 57, 70, 0.35);
+    outline-offset: 2px;
+  }
+
+  .adm-pill {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[13px] font-bold;
+  }
+
+  .adm-tag {
+    @apply rounded-full px-2 py-0.5 text-xs font-bold;
+  }
+
+  .adm-input {
+    @apply box-border w-full rounded-xl border border-solid border-adm-border px-3.5 py-3 font-adm text-base text-adm-text;
+  }
+
+  .adm-input:focus-visible {
+    outline: 3px solid rgba(230, 57, 70, 0.35);
+    outline-offset: 2px;
+  }
+
+  .adm-input--invalid {
+    @apply border-adm-brand-hover;
+  }
+
+  /* 號碼盤格子 */
+  .adm-nb {
+    @apply flex h-11 items-center justify-center rounded-[10px] border border-solid border-adm-border bg-white text-[15px] font-semibold tabular-nums text-adm-muted;
+  }
+
+  .adm-nb--drawn {
+    @apply border-adm-brand-line bg-adm-brand-soft text-adm-brand-text;
+  }
+
+  .adm-nb--latest {
+    @apply border-adm-brand bg-adm-brand text-white;
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.25);
+  }
+
+  .adm-progress {
+    @apply h-2 overflow-hidden rounded-full bg-[#eef0f4];
   }
 }
 
@@ -102,6 +370,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .pixel-cell--latest,
   .pixel-cell--win {
     animation: none;
   }

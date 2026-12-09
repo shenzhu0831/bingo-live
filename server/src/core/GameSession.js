@@ -30,6 +30,11 @@ export class GameSession {
     this.activePlayerIds = []
   }
 
+  /** 當局獲勝門檻：主局 3 條線、加賽 1 條線。 */
+  get linesToWin() {
+    return this.round === ROUND_TYPE.MAIN ? MAIN_LINES_TO_WIN : SUDDEN_DEATH_LINES_TO_WIN
+  }
+
   /** 重置「對局進行中」的狀態（開獎、標記、勝負），保留玩家名單。 */
   resetRoundState() {
     this.round = ROUND_TYPE.MAIN
@@ -120,8 +125,7 @@ export class GameSession {
 
   /** 依目前已抽號碼結算當局，決定結束 / 加賽 / 續抽。 */
   resolve() {
-    const linesToWin =
-      this.round === ROUND_TYPE.MAIN ? MAIN_LINES_TO_WIN : SUDDEN_DEATH_LINES_TO_WIN
+    const { linesToWin } = this
     const activePlayers = this.activePlayerIds.map((id) => this.players.get(id))
 
     const { perPlayer, achievers } = evaluatePlayers(activePlayers, this.drawn, linesToWin)

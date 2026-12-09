@@ -1,36 +1,90 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { buildRandomCard } from '../../utils/randomCard.js'
+import PixelHeading from './PixelHeading.vue'
+import PixelCard from './PixelCard.vue'
 
 const props = defineProps({
   poolMax: { type: Number, default: 36 },
   serverError: { type: String, default: '' },
-  submitted: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['submit'])
 
-const cells = ref(Array.from({ length: 9 }, () => ''))
+const CELL_COUNT = 9
 
-const parsedCells = computed(() => cells.value.map((value) => Number(value)))
+const cells = ref(Array.from({ length: CELL_COUNT }, () => ''))
 
-const validationError = computed(() => {
-  const values = cells.value.map((value) => String(value).trim())
+const trimmedCells = computed(() => cells.value.map((value) => String(value).trim()))
 
-  if (values.some((value) => value === '')) {
-    return '請填滿 9 格'
-  }
-  const numbers = values.map((value) => Number(value))
-  if (numbers.some((value) => !Number.isInteger(value) || value < 1 || value > props.poolMax)) {
-    return `數字需為 1～${props.poolMax} 的整數`
-  }
-  if (new Set(numbers).size !== numbers.length) {
-    return '數字不可重複'
-  }
-  return ''
+const filledCount = computed(() => trimmedCells.value.filter((value) => value !== '').length)
+
+const emptyCount = computed(() => CELL_COUNT - filledCount.value)
+
+const isOutOfRange = (value) => {
+  const number = Number(value)
+  return !Number.isInteger(number) || number < 1 || number > props.poolMax
+}
+
+const outOfRangeIndexes = computed(() =>
+  trimmedCells.value.flatMap((value, index) => (value !== '' && isOutOfRange(value) ? [index] : [])),
+)
+
+// 依數字分組，出現兩次以上者即為重複。
+const duplicateNumbers = computed(() => {
+  const countByNumber = trimmedCells.value
+    .filter((value) => value !== '')
+    .reduce((counts, value) => counts.set(Number(value), (counts.get(Number(value)) ?? 0) + 1), new Map())
+  return [...countByNumber].filter(([, count]) => count > 1).map(([number]) => number)
 })
 
-const canSubmit = computed(() => validationError.value === '' && !props.submitted)
+const invalidIndexSet = computed(() => {
+  const duplicates = new Set(duplicateNumbers.value)
+  const duplicateIndexes = trimmedCells.value.flatMap((value, index) =>
+    value !== '' && duplicates.has(Number(value)) ? [index] : [],
+  )
+  return new Set([...outOfRangeIndexes.value, ...duplicateIndexes])
+})
+
+// 錯誤（重複 / 超出範圍）以 role="alert" 提示；只缺格數時用一般提示即可。
+const errorMessage = computed(() => {
+  const problems = []
+  if (duplicateNumbers.value.length > 0) {
+    problems.push(`${duplicateNumbers.value.join('、')} 重複了`)
+  }
+  if (outOfRangeIndexes.value.length > 0) {
+    problems.push(`數字需為 1～${props.poolMax}`)
+  }
+  if (problems.length === 0) {
+    return ''
+  }
+  if (emptyCount.value > 0) {
+    problems.push(`還有 ${emptyCount.value} 格沒填`)
+  }
+  return problems.join('，')
+})
+
+const helperMessage = computed(() => {
+  if (emptyCount.value > 0) {
+    return `還有 ${emptyCount.value} 格沒填`
+  }
+  return '卡片 OK！按「完成填卡」送出'
+})
+
+const canSubmit = computed(() => emptyCount.value === 0 && errorMessage.value === '')
+
+const cellClass = (index) => ({
+  'pixel-cell--invalid': invalidIndexSet.value.has(index),
+})
+
+const cellLabel = (index) => {
+  const value = trimmedCells.value[index]
+  if (value === '') {
+    return `第 ${index + 1} 格，空白`
+  }
+  const invalid = invalidIndexSet.value.has(index) ? '，有誤' : ''
+  return `第 ${index + 1} 格，${value}${invalid}`
+}
 
 const handleRandomFill = () => {
   cells.value = buildRandomCard(props.poolMax).map((value) => String(value))
@@ -39,93 +93,98 @@ const handleRandomFill = () => {
 const handleCellInput = (index, event) => {
   const digitsOnly = event.target.value.replace(/\D/g, '').slice(0, 2)
   cells.value[index] = digitsOnly
+  event.target.value = digitsOnly
 }
 
 const handleSubmit = () => {
   if (!canSubmit.value) {
     return
   }
-  emit('submit', parsedCells.value)
+  emit('submit', trimmedCells.value.map((value) => Number(value)))
 }
 </script>
 
 <template>
   <section
-    class="flex w-full max-w-sm flex-col gap-5"
+    class="flex flex-col gap-4"
     aria-labelledby="fill-title"
   >
-    <h2
-      id="fill-title"
-      class="text-center font-pixel text-xs leading-relaxed text-gold-400"
+    <PixelHeading
+      ribbon="STEP 1 · FILL CARD"
+      title="填寫卡片"
+      heading-id="fill-title"
     >
-      填寫卡片
-    </h2>
-    <p class="text-center text-xs text-cream">
-      填入 9 個 1～{{ poolMax }} 不重複的數字
-    </p>
+      填入 <b class="font-normal text-gold-300">{{ CELL_COUNT }} 個</b> 1～{{ poolMax }} 不重複的數字
+    </PixelHeading>
 
-    <div
-      class="grid grid-cols-3 gap-2"
-      role="group"
-      aria-label="3 乘 3 賓果卡片"
-    >
-      <input
-        v-for="(cell, index) in cells"
-        :key="index"
-        :value="cell"
-        type="text"
-        inputmode="numeric"
-        maxlength="2"
-        class="pixel-cell pixel-focus text-xl"
-        :aria-label="`第 ${index + 1} 格`"
-        :disabled="submitted"
-        tabindex="0"
-        @input="handleCellInput(index, $event)"
+    <PixelCard aria-label="我的賓果卡">
+      <template #bar-start>
+        <span class="font-pixel text-[9px] tracking-[1.5px] text-gold-300">MY CARD</span>
+      </template>
+      <template #bar-end>
+        <span class="text-sm text-cream">
+          已填 <b class="font-pixel text-xs font-normal text-gold-400">{{ filledCount }}</b> / {{ CELL_COUNT }}
+        </span>
+      </template>
+
+      <div
+        class="pixel-grid"
+        role="group"
+        aria-label="3 乘 3 賓果卡片"
       >
-    </div>
+        <input
+          v-for="(cell, index) in cells"
+          :key="index"
+          :value="cell"
+          type="text"
+          inputmode="numeric"
+          maxlength="2"
+          placeholder="--"
+          class="pixel-cell"
+          :class="cellClass(index)"
+          :aria-label="cellLabel(index)"
+          :aria-invalid="invalidIndexSet.has(index) || undefined"
+          @input="handleCellInput(index, $event)"
+          @keydown.enter="handleSubmit"
+        >
+      </div>
 
-    <p
-      v-if="validationError"
-      class="text-center text-xs text-brand-400"
-      role="alert"
-    >
-      {{ validationError }}
-    </p>
-    <p
-      v-else-if="serverError"
-      class="text-center text-xs text-brand-400"
-      role="alert"
-    >
-      {{ serverError }}
-    </p>
+      <template #hint>
+        <span
+          v-if="errorMessage"
+          class="inline-flex items-center gap-2 bg-ink px-2.5 py-1 text-brand-400"
+          role="alert"
+        >
+          <span
+            class="font-pixel text-[10px]"
+            aria-hidden="true"
+          >!</span>{{ errorMessage }}
+        </span>
+        <span
+          v-else-if="serverError"
+          class="inline-flex items-center gap-2 bg-ink px-2.5 py-1 text-brand-400"
+          role="alert"
+        >{{ serverError }}</span>
+        <span v-else>{{ helperMessage }}</span>
+      </template>
+    </PixelCard>
 
-    <div class="flex gap-3">
+    <div class="mt-1 grid grid-cols-2 gap-3">
       <button
         type="button"
-        class="pixel-btn pixel-focus flex-1"
-        :disabled="submitted"
-        tabindex="0"
+        class="pixel-btn pixel-btn--gold pixel-focus"
         @click="handleRandomFill"
       >
-        隨機產生
+        隨機產生<span class="pixel-btn-sub">RANDOM</span>
       </button>
       <button
         type="button"
-        class="pixel-btn pixel-btn--primary pixel-focus flex-1"
+        class="pixel-btn pixel-focus"
         :disabled="!canSubmit"
-        tabindex="0"
         @click="handleSubmit"
       >
-        {{ submitted ? '已完成' : '完成填卡' }}
+        完成填卡<span class="pixel-btn-sub">READY</span>
       </button>
     </div>
-
-    <p
-      v-if="submitted"
-      class="text-center text-xs text-gold-300"
-      role="status"
-    >
-      已完成填卡，等待管理員開始抽號…
-    </p>
   </section>
 </template>

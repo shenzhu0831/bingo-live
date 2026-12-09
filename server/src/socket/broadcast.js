@@ -12,6 +12,7 @@ export const buildPublicState = (session) => {
       hasGame: false,
       status: null,
       players: [],
+      activePlayerIds: [],
       drawnNumbers: [],
       drawnCount: 0,
       latestNumber: null,
@@ -36,6 +37,9 @@ export const buildPublicState = (session) => {
     hasGame: true,
     status: session.status,
     round: session.round,
+    linesToWin: session.linesToWin,
+    // 本局參賽者（進行中＝已填卡者；加賽中＝平手者），前台用來區分加賽參賽 / 觀戰
+    activePlayerIds: [...session.activePlayerIds],
     poolMax: session.poolMax,
     latestNumber: session.latest,
     drawnNumbers: [...session.drawn],
